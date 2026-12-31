@@ -1,0 +1,14 @@
+# 公开目录仅含列出的机制、验证与文档
+*
+!/.gitignore
+!/README.md
+!/CHANGELOG.md
+!/COPYRIGHT.md
+!/project.godot
+!/src/
+!/src/buttons.gd
+!/src/gate_chase.gd
+!/src/iron_gate.gd
+!/src/hints.gd
+!/tests/
+!/tests/check.gd
