@@ -12,5 +12,6 @@
 !/src/hints.gd
 !/src/last_footing.gd
 !/src/five_cables.gd
+!/src/blade_weight.gd
 !/tests/
 !/tests/check.gd

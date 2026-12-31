@@ -7,6 +7,7 @@ const Iron = preload("res://src/iron_gate.gd")
 const Hints = preload("res://src/hints.gd")
 const Foot = preload("res://src/last_footing.gd")
 const Five = preload("res://src/five_cables.gd")
+const Blade = preload("res://src/blade_weight.gd")
 var count = 0
 var failed = 0
 
@@ -72,5 +73,20 @@ func _initialize():
 		var f = {"stage": 4}
 		Five.restore({"d": {"v": {"dread": {"five": {"held": sample[0], "tick": sample[1], "free": sample[2]}}}}}, f)
 		verify(f.borne == sample[3] and f.five_tick == sample[4] and Five.kept(f) == sample[5], "不跳过交接、解脱与归位")
+	var hard = {"surface": "plate", "time": 12}
+	for point in [[11, 0.], [12, 0.], [13, 1.], [15, .5], [17, 0.]]:
+		verify(is_equal_approx(Blade.shell_catch(hard, point[0]), point[1]), "未裂的壳先抵住剑，随后离开")
+	for surface in ["clang", "flesh", "air"]:
+		verify(Blade.shell_catch({"surface": surface, "time": 12}, 13) == 0., "撞刃、肉身与空挥没有压壳")
+	for style in [Blade.LIGHT, Blade.MAIL, Blade.HOME, Blade.SUN]:
+		for step in [2, 5, 8, 12]:
+			var pose = {"hips": Vector2.ZERO, "grip": Vector2.ZERO, "spine": 0., "gaze": 0., "shoulder": 0., "offhand": Vector2.ZERO, "blade": 0., "swing": 0., "hem_lag": 0., "g": {"opts": {"low": false}}}
+			var low = pose.duplicate(true)
+			low.g.opts.low = true
+			Blade.plain(pose, step, style)
+			Blade.plain(low, step, style)
+			verify(pose.blade == low.blade and pose.grip == low.grip and pose.hips == low.hips, "低动效保持剑锋、手腕与重心")
+			if step == 5: verify(pose.grip.x > 20. and pose.shoulder > 10., "剑锋生效时已送肩伸手")
+			if step == 12: verify(pose.grip == Vector2.ZERO and pose.hips == Vector2.ZERO, "收势归还上一步动作")
 	print("PalmKnight | checks=", count, " failed=", failed)
 	quit(1 if failed else 0)
