@@ -5,6 +5,7 @@ const Buttons = preload("res://src/buttons.gd")
 const Gate = preload("res://src/gate_chase.gd")
 const Iron = preload("res://src/iron_gate.gd")
 const Hints = preload("res://src/hints.gd")
+const Foot = preload("res://src/last_footing.gd")
 var count = 0
 var failed = 0
 
@@ -57,5 +58,11 @@ func _initialize():
 	verify(Gate.tip(jaw).is_equal_approx(Gate.target(jaw)), "锁定终点")
 	g.opts.assist = true
 	verify(Gate.window(g, 54) == 80, "辅助窗口")
+	verify(Foot.sample(110).toe == Foot.PRINT, "湿印仍压在鞋底")
+	verify(Foot.light_target(118) == Foot.PRINT.x, "先照到鞋")
+	verify(Foot.sample(126).toe.y < -130. and Foot.mouth(126) == 1., "张口时已经收脚")
+	verify(Foot.echo_tip(135) == Foot.PRINT and Foot.mouth(135) == 0., "咬在原处")
+	verify(Foot.sample(144).land == 1., "回刺前落稳")
+	verify(Foot.echo_tip(Foot.STRIKE).is_equal_approx(Vector2(1696., -159.)), "回刺位置")
 	print("PalmKnight | checks=", count, " failed=", failed)
 	quit(1 if failed else 0)

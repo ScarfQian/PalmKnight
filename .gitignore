@@ -10,5 +10,6 @@
 !/src/gate_chase.gd
 !/src/iron_gate.gd
 !/src/hints.gd
+!/src/last_footing.gd
 !/tests/
 !/tests/check.gd
