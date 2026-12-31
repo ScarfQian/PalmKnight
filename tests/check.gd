@@ -8,6 +8,7 @@ const Hints = preload("res://src/hints.gd")
 const Foot = preload("res://src/last_footing.gd")
 const Five = preload("res://src/five_cables.gd")
 const Blade = preload("res://src/blade_weight.gd")
+const Paper = preload("res://src/paper_edge.gd")
 var count = 0
 var failed = 0
 
@@ -78,6 +79,11 @@ func _initialize():
 		verify(is_equal_approx(Blade.shell_catch(hard, point[0]), point[1]), "未裂的壳先抵住剑，随后离开")
 	for surface in ["clang", "flesh", "air"]:
 		verify(Blade.shell_catch({"surface": surface, "time": 12}, 13) == 0., "撞刃、肉身与空挥没有压壳")
+	verify(Paper.phase(0)==Paper.PULL and Paper.phase(29)==Paper.LIGHT and Paper.phase(53)==Paper.CROSS, "纸页先拉紧再显脚印")
+	verify(Paper.phase(71)==Paper.BRACE and Paper.phase(80)==Paper.FOLD, "纸页最后留下可读折痕")
+	verify(Paper.footprint_side(0)=="left" and Paper.footprint_side(1)=="right", "真实脚印方向随回合交替")
+	verify(is_equal_approx(Paper.tension(12),0.) and is_equal_approx(Paper.tension(54),1.), "纸页张力窗口")
+	verify(Paper.can_release(54,"left",0) and not Paper.can_release(53,"left",0) and not Paper.can_release(54,"right",0), "放手必须等到正确脚印")
 	for style in [Blade.LIGHT, Blade.MAIL, Blade.HOME, Blade.SUN]:
 		for step in [2, 5, 8, 12]:
 			var pose = {"hips": Vector2.ZERO, "grip": Vector2.ZERO, "spine": 0., "gaze": 0., "shoulder": 0., "offhand": Vector2.ZERO, "blade": 0., "swing": 0., "hem_lag": 0., "g": {"opts": {"low": false}}}
