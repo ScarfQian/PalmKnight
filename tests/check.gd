@@ -6,6 +6,7 @@ const Gate = preload("res://src/gate_chase.gd")
 const Iron = preload("res://src/iron_gate.gd")
 const Hints = preload("res://src/hints.gd")
 const Foot = preload("res://src/last_footing.gd")
+const Five = preload("res://src/five_cables.gd")
 var count = 0
 var failed = 0
 
@@ -64,5 +65,12 @@ func _initialize():
 	verify(Foot.echo_tip(135) == Foot.PRINT and Foot.mouth(135) == 0., "咬在原处")
 	verify(Foot.sample(144).land == 1., "回刺前落稳")
 	verify(Foot.echo_tip(Foot.STRIKE).is_equal_approx(Vector2(1696., -159.)), "回刺位置")
+	for i in range(5):
+		verify(Five.movement(i, Five.STOPS[i] - 1) < 1. and Five.movement(i, Five.STOPS[i]) == 1., "接住之前还有行程")
+		verify(Five.pressure({"borne": i + 1}, i) == 1., "交接后承力")
+	for sample in [[4, 210, true, 4, 155, false], [5, 187, false, 5, 186, false], [5, 209, true, 5, 209, false], [5, 210, true, 5, 210, true]]:
+		var f = {"stage": 4}
+		Five.restore({"d": {"v": {"dread": {"five": {"held": sample[0], "tick": sample[1], "free": sample[2]}}}}}, f)
+		verify(f.borne == sample[3] and f.five_tick == sample[4] and Five.kept(f) == sample[5], "不跳过交接、解脱与归位")
 	print("PalmKnight | checks=", count, " failed=", failed)
 	quit(1 if failed else 0)

@@ -11,5 +11,6 @@
 !/src/iron_gate.gd
 !/src/hints.gd
 !/src/last_footing.gd
+!/src/five_cables.gd
 !/tests/
 !/tests/check.gd

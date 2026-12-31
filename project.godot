@@ -2,6 +2,6 @@ config_version=5
 
 [application]
 config/name="PalmKnight · Mechanics"
-config/version="0.12.0"
+config/version="0.13.0"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="ScarfQian/PalmKnight-PublicChecks"

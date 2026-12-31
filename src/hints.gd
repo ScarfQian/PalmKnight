@@ -112,6 +112,10 @@ func journey(g,at,words):
 	if t.duration: return ""
 	if t.fight:
 		var f=g.enemies[0] if g.enemies else {}
+		# 上门的回马、接人及收声假答都短于静候提示。动作窗内先给第一步，精简模式保留主动问。
+		if g.opts.guide and t.fight=="shell" and f and f.get("stage",0)>0:
+			if f.get("outer13",false) and f.mode in ["high","pickup","low","escort","pad","flank","spur_wave","vault","glint","cover","shelter","thread"]: return words
+			if not f.gold and f.mode in ["reel","signal","gather","haul"]: return words
 		if g.parry or g.near_miss or t.can_withdraw() or g.d.fuel<=0: return words
 		if f and (f.get("tell",0)>0 or f.mode in ["bite","lash","drop","claw","rush","pounce","break","slam","hook","bite2"]): return words
 		return battle(g,words)
